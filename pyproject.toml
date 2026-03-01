@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locker"
+version = "1.0.0"
+description = "Comprehensive file encryption reference — every major cryptographic technique with working Python implementations"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=42.0",
+    "pycryptodome>=3.20",
+    "phe>=1.5",
+    "argon2-cffi>=23.1",
+    "bcrypt>=4.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-benchmark>=4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "symmetric/tests",
+    "asymmetric/tests",
+    "hybrid/tests",
+    "hashing/tests",
+    "advanced/tests",
+    "encoding/tests",
+]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["symmetric*", "asymmetric*", "hybrid*", "hashing*", "advanced*", "encoding*", "benchmarks*"]

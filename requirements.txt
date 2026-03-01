@@ -1,0 +1,7 @@
+cryptography>=42.0
+pycryptodome>=3.20
+phe>=1.5
+argon2-cffi>=23.1
+bcrypt>=4.1
+pytest>=8.0
+pytest-benchmark>=4.0
